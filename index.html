@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow | Nordic Productivity</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <h1 class="logo">focus<span class="highlight">flow</span></h1>
+            <ul class="nav-links">
+                <li class="active" data-target="tasks-page"><i class="fas fa-list-ul"></i> Tasks</li>
+                <li data-target="focus-page"><i class="fas fa-clock"></i> Focus Timer</li>
+                <li data-target="chat-page"><i class="fas fa-comment-dots"></i> Mentor</li>
+                <li data-target="progress-page"><i class="fas fa-chart-line"></i> Progress</li>
+            </ul>
+        </nav>
+
+        <main class="content-area">
+            <!-- Tasks Page -->
+            <section id="tasks-page" class="page active">
+                <header>
+                    <h2>Morning Focus</h2>
+                    <p class="subtitle">What will you dedicate your energy to today?</p>
+                </header>
+
+                <div class="input-group">
+                    <input type="text" id="new-task-input" placeholder="Enter a new task...">
+                    <input type="number" id="task-hours" placeholder="Hours" min="1" max="10">
+                    <button id="add-task-btn" class="primary-btn">Add</button>
+                </div>
+
+                <div id="task-list" class="task-list">
+                    <!-- Tasks injected here -->
+                </div>
+            </section>
+
+            <!-- Pomodoro Page -->
+            <section id="focus-page" class="page">
+                <header>
+                    <h2>Deep Work</h2>
+                    <p class="subtitle">Undivided attention for 25 minutes.</p>
+                </header>
+                <div class="pomodoro-container">
+                    <div class="timer-circle">
+                        <div class="timer-display" id="timer-display">25:00</div>
+                        <div class="timer-label" id="timer-status">Focus</div>
+                    </div>
+                    <div class="timer-controls">
+                        <button id="start-timer" class="control-btn btn-start">Start Flow</button>
+                        <button id="reset-timer" class="control-btn btn-reset">Reset</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mentor Chat -->
+            <section id="chat-page" class="page">
+                <header>
+                    <h2>Mentor</h2>
+                    <p class="subtitle">Kind words to keep you moving.</p>
+                </header>
+                <div class="chat-window" id="chat-messages">
+                    <div class="message-bubble mentor">
+                        Hello. I'm here to support your journey. How are you feeling about your tasks today?
+                    </div>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="chat-input" placeholder="Talk to your mentor...">
+                    <button id="send-chat-btn" class="primary-btn">Send</button>
+                </div>
+            </section>
+
+            <!-- Progress -->
+            <section id="progress-page" class="page">
+                <header>
+                    <h2>Overview</h2>
+                    <p class="subtitle">Your growth, visualized.</p>
+                </header>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Tasks Finished</span>
+                        <div class="stat-number" id="total-completed">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Hours Invested</span>
+                        <div class="stat-number" id="total-hours">0</div>
+                    </div>
+                </div>
+                <div class="chart-container" style="margin-top: 3rem; height: 300px;">
+                    <canvas id="progressChart"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js" type="module"></script>
+</body>
+
+</html>
